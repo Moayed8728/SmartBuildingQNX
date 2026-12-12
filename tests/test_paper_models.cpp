@@ -22,7 +22,49 @@ int main() {
     CHECK(CA_ETA==.9 && CA_TAU_S==3600 && CA_W4==1000, "Carli published model parameters");
     CHECK(CS_BAT_CAPACITY_KWH==300 && CS_PV_RATED_KW==100, "Watari battery and PV capacities");
     CHECK(sb_crypto_selftest()==0, "HMAC SHA-256 selftest");
+// M3: IPC authentication and message integrity
+sb_msg request{};
 
+sb_msg_init(&request, SB_MT_POST_COMMAND,
+            SB_ROLE_HARNESS);
+
+request.counter = 1;
+request.u.cmd.kind = SB_CMD_FAULT_ARM_OC;
+request.u.cmd.param_ms = 100;
+
+sb_msg_sign(&request, SB_ROLE_HARNESS);
+
+CHECK(sb_msg_verify(&request, SB_ROLE_HARNESS),
+      "Valid command HMAC");
+
+CHECK(!sb_msg_verify(&request, SB_ROLE_EDGE),
+      "Wrong role key rejected");
+
+sb_msg tampered = request;
+tampered.u.cmd.param_ms = 200;
+
+CHECK(!sb_msg_verify(&tampered, SB_ROLE_HARNESS),
+      "Modified payload rejected");
+
+tampered = request;
+++tampered.counter;
+
+CHECK(!sb_msg_verify(&tampered, SB_ROLE_HARNESS),
+      "Modified counter rejected");
+
+sb_reply reply{};
+reply.status = SB_ST_OK;
+reply.counter = request.counter;
+
+sb_reply_sign(&reply);
+
+CHECK(sb_reply_verify(&reply),
+      "Valid broker reply HMAC");
+
+reply.status = SB_ST_FORBIDDEN;
+
+CHECK(!sb_reply_verify(&reply),
+      "Modified reply rejected");
     constexpr int64_t t0=1000000;
     building_init(t0);
     float budget[CS_ZONES]; for (auto &v : budget) v=0.8f;
