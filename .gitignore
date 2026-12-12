@@ -1,0 +1,24 @@
+# Build outputs
+build/
+out/
+*.o
+*.d
+*.exe
+*.obj
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

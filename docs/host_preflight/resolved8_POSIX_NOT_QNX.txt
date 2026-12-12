@@ -1,0 +1,87 @@
+SmartBuildingQNX | platform=POSIX_TEST_FALLBACK_NOT_QNX | logs=/tmp/sbqnx_logs
+P1 edge_node (sensor_node M1 + actuator_ctrl/watchdog M2 + optimization controller) | P2 ipc_security_broker (M3) | P3 telemetry_genai_client (M4)
+
+==================================================================
+ SMART BUILDING ENERGY MANAGEMENT (Watari 2024 + Carli 2020) | QNX SIL | mode=resolved | 8 s
+==================================================================
+  ---- edge ----
+[OS] FIFO_UNAVAILABLE thread=edge_main prio=60 err=1 (run as root)
+[EDGE] platform=POSIX_TEST_FALLBACK_NOT_QNX mode=resolved duration_s=8 zones=10 case_study=Watari2024_IEEE_ESL
+[EDGE] ctrl_table_lock=PTHREAD_PRIO_INHERIT
+[OS] FIFO_UNAVAILABLE thread=bms_irq prio=63 err=1 (run as root)
+[OS] FIFO_UNAVAILABLE thread=safety_actuator prio=62 err=1 (run as root)
+[CONTROLLER] mode=resolved policy=mpc time=06:33 T_in[0]=26.47 T_set=21.31 band=[19.03,23.58] theta1=0.220 u_mean=1.00 P_bat=-20kW SOC=55.0% P_grid=105.0kW price=9.0 compute_ms=21.6 (IPOPT 17.6 s in [CS])
+[SAFETY] mode=resolved event=ZONE_OVERTEMP response_ms=0.125 blocked_ms=0.001 deadline_ms=10 met
+[CONTROLLER] mode=resolved policy=mpc time=06:49 T_in[0]=25.86 T_set=21.31 band=[19.04,23.59] theta1=0.220 u_mean=1.00 P_bat=-30kW SOC=56.6% P_grid=236.9kW price=9.0 compute_ms=31.0 (IPOPT 17.6 s in [CS])
+[SAFETY] mode=resolved event=BATTERY_OVERCURRENT response_ms=0.052 blocked_ms=0.001 deadline_ms=10 met
+[SAFETY] mode=resolved event=BATTERY_OVERCURRENT response_ms=0.089 blocked_ms=0.034 deadline_ms=10 met
+[SAFETY] mode=resolved event=BATTERY_OVERCURRENT response_ms=4.470 blocked_ms=4.460 deadline_ms=10 met
+[TIMING] mode=resolved task=bms_irq P=63 T_ms=sporadic D_ms=1.0 C_budget_ms=0.5 n=3 C_obs_max_ms=0.025 R_max_ms=0.185 R_avg_ms=0.137 jitter_max_ms=0.071 misses=0 over_budget=0
+[TIMING] mode=resolved task=safety_actuator P=62 T_ms=sporadic D_ms=10.0 C_budget_ms=2.0 n=4 C_obs_max_ms=0.010 R_max_ms=4.470 R_avg_ms=1.184 jitter_max_ms=0.124 misses=0 over_budget=0
+[TIMING] mode=resolved task=watchdog P=61 T_ms=100 D_ms=100.0 C_budget_ms=1.0 n=81 C_obs_max_ms=0.069 R_max_ms=3.615 R_avg_ms=0.261 jitter_max_ms=3.612 misses=0 over_budget=0
+[TIMING] mode=resolved task=actuator_output P=57 T_ms=50 D_ms=20.0 C_budget_ms=2.0 n=160 C_obs_max_ms=0.009 R_max_ms=5.236 R_avg_ms=0.470 jitter_max_ms=5.234 misses=0 over_budget=0
+[TIMING] mode=resolved task=sensor_sampler P=55 T_ms=100 D_ms=50.0 C_budget_ms=5.0 n=80 C_obs_max_ms=0.402 R_max_ms=5.140 R_avg_ms=0.392 jitter_max_ms=5.131 misses=0 over_budget=0
+[TIMING] mode=resolved task=edge_cmd P=36 T_ms=sporadic D_ms=500.0 C_budget_ms=2.0 n=3 C_obs_max_ms=0.105 R_max_ms=0.139 R_avg_ms=0.108 jitter_max_ms=0.000 misses=0 over_budget=0
+[TIMING] mode=resolved task=publisher P=30 T_ms=200 D_ms=200.0 C_budget_ms=5.0 n=39 C_obs_max_ms=0.273 R_max_ms=3.006 R_avg_ms=0.488 jitter_max_ms=2.814 misses=0 over_budget=0
+[TIMING] mode=resolved task=opt_controller P=20 T_ms=1000 D_ms=1000.0 C_budget_ms=200.0 n=8 C_obs_max_ms=30.987 R_max_ms=31.058 R_avg_ms=21.526 jitter_max_ms=0.237 misses=0 over_budget=0
+[TIMING] mode=resolved task=carli_fcu_control P=43 T_ms=133 D_ms=100.0 C_budget_ms=10.0 n=60 C_obs_max_ms=0.172 R_max_ms=4.064 R_avg_ms=0.311 jitter_max_ms=4.043 misses=0 over_budget=0
+[CARLI_LAB] mode=resolved zone=0 area_m2=36 fcu_count=3 control_ticks=60 delta_h_virtual_s=120 J=120 T=23.846 phi=0.557 psi=11.998 PMV_prime=0.549 u=0.500 u_fcu=[0.500,0.500,0.500] E_model=5.400
+[CP1] mode=resolved lost_safety_overrides=0 injections=3
+[CP2] mode=resolved safety_misses=0/4 safety_R_max_ms=4.470 safety_blocked_max_ms=4.460 actuator_misses=0 opt_cs_max_ms=4.505 controller_effective_prio_at_unlock_max=0
+[SAFETY] mode=resolved unsafe_overcurrent_exposure_ms=4.5 watchdog_starved=0 watchdog_invariant=0 watchdog_heartbeat=0 contactor_trips=0
+[SENSOR] mode=resolved frames=80 sensor_faults_detected=13 overtemp_alarms=1
+[SECURITY] mode=resolved published_ok=38 rejected=1 tampered_sent=1 physics_rejected=1 reply_mac_fail=0 commands=3
+[CONTROL_RESULT] mode=resolved policy=mpc building_hours=2.08 energy_cost_jpy=3919 grid_kwh=433.1 hvac_kwh=196.7 peak_kw=249.7 pv_kwh=65.3 avg_ppd_pct=7.50 comfort_satisfaction_pct=88.2
+[EDGE_RESULT] mode=resolved status=PASS carli_ticks=60 critical_deadline_check=HOST_PREFLIGHT_NOT_QNX
+  ---- broker ----
+[OS] FIFO_UNAVAILABLE thread=ipc_broker prio=45 err=1 (run as root)
+[BROKER] platform=POSIX_TEST_FALLBACK_NOT_QNX transport=UNIX_SOCKET_TEST_FALLBACK (NOT QNX)
+[BROKER] CLIENT_DRIVEN_PRIORITY role=telemetry served_at_prio=0 (broker base prio 45)
+[BROKER] CLIENT_DRIVEN_PRIORITY role=edge served_at_prio=0 (broker base prio 45)
+[BROKER] CLIENT_DRIVEN_PRIORITY role=harness served_at_prio=0 (broker base prio 45)
+[BROKER] CLIENT_DISCONNECT id=4 pid=4125 -> connection state released
+[BROKER] CLIENT_DISCONNECT id=7 pid=4130 -> connection state released
+[BROKER] SUMMARY mode=resolved accepted=87 bad_mac=2 replay=1 spoof=0 forbidden=1 range=1 physics=1 bad_role=0 bad_type=0 disconnects_handled=6 events_delivered=41 max_service_ms=0.432
+[BROKER] CLIENT_DRIVEN_PRIORITY_SUMMARY edge=0 telemetry=0 harness=0
+  ---- telemetry ----
+[OS] FIFO_UNAVAILABLE thread=telemetry prio=15 err=1 (run as root)
+[OS] FIFO_UNAVAILABLE thread=diag_dump prio=40 err=1 (run as root)
+[OS] FIFO_UNAVAILABLE thread=fi_harness prio=14 err=1 (run as root)
+[SECURITY_TEST] valid_stats_request        expected=OK        got=OK        PASS
+[SECURITY_TEST] tampered_payload           expected=BAD_MAC   got=BAD_MAC   PASS
+[SECURITY_TEST] replayed_message           expected=REPLAY    got=REPLAY    PASS
+[SECURITY_TEST] forbidden_operation        expected=FORBIDDEN got=FORBIDDEN PASS
+[SECURITY_TEST] forged_edge_identity       expected=BAD_MAC   got=BAD_MAC   PASS
+[TELEMETRY] LINK_FLAP reconnect + resubscribe OK
+[SECURITY_TEST] out_of_range_command       expected=RANGE     got=RANGE     PASS
+[TELEMETRY] SUMMARY mode=resolved frames=38 udp_json_sent=38 fetch_R_max_ms=0.433 link_flap_ok=1 fault_arms=3 diag_bursts=3 diag_max_ms=120.1 security_tests=6/6
+[PROCESS_CHECK] mode=resolved edge_exit=0 telemetry_exit=0 status=PASS
+
+================ BASELINE vs QNX RESOLUTION (measured) ================
+metric                                          resolved
+CP1 lost safety overrides (count)                      0
+Battery unsafe over-current exposure (ms)            4.5
+Safety deadline misses (D=10 ms)                       0
+Safety worst response R_max (ms)                   4.470
+Safety worst blocking on ctrl lock (ms)            4.460
+actuator_output misses (D=20 ms)                       0
+sensor_sampler misses (D=50 ms)                        0
+Watchdog: safety task starved (alerts)                 0
+Watchdog: invariant violated (alerts)                  0
+Over-current injections (critical instant)             3
+Controller critical section max (ms)               4.505
+Controller compute C_obs max (ms; IPOPT 17.6 s)     31.0
+Tampered frames rejected by Eq.(1) check               1
+Security attack tests passed                           6
+Broker disconnect pulses handled                       6
+MsgDeliverEvent notifications                         41
+Energy cost (JPY, Eq.(8))                           3919
+Average PPD (%, CS Fig.6 metric)                    7.50
+Comfort satisfaction (%, CA Table 2)                88.2
+Carli 2-minute local controller (ticks)               60
+
+Expected-outcome verification:
+  resolved  : PTHREAD_PRIO_INHERIT -> no lost update, all deadlines met ..... PASS
+
+Per-job timing CSV for the report: /tmp/sbqnx_logs/<mode>_jobs.csv  (tools/rta.py computes RTA)
+[MAIN] ALL_EXPERIMENTS status=PASS platform=POSIX_TEST_FALLBACK_NOT_QNX

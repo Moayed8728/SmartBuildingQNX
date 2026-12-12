@@ -1,0 +1,49 @@
+g++ -c -MMD -MP -o build/host-debug/src/common/sb_crypto.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/common/sb_crypto.cpp
+g++ -c -MMD -MP -o build/host-debug/src/common/sb_os.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/common/sb_os.cpp
+g++ -c -MMD -MP -o build/host-debug/src/common/sb_proto.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/common/sb_proto.cpp
+g++ -c -MMD -MP -o build/host-debug/src/common/sb_timing.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/common/sb_timing.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/actuator_ctrl.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/actuator_ctrl.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/building_database.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/building_database.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/building_model.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/building_model.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/edge_node.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/edge_node.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/electrical_load_estimator.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/electrical_load_estimator.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/external_feeds.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/external_feeds.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/fault_injection.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/fault_injection.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/optimization_controller.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/optimization_controller.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/sensor_node.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/sensor_node.cpp
+g++ -c -MMD -MP -o build/host-debug/src/edge/thermal_comfort_estimator.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/edge/thermal_comfort_estimator.cpp
+g++ -c -MMD -MP -o build/host-debug/src/broker/ipc_security_broker.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/broker/ipc_security_broker.cpp
+g++ -c -MMD -MP -o build/host-debug/src/telemetry/telemetry_genai_client.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/telemetry/telemetry_genai_client.cpp
+g++ -c -MMD -MP -o build/host-debug/src/apps/SmartBuildingQNX.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/apps/SmartBuildingQNX.cpp
+g++ -c -MMD -MP -o build/host-debug/src/apps/main_edge_node.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/apps/main_edge_node.cpp
+g++ -c -MMD -MP -o build/host-debug/src/apps/main_ipc_security_broker.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/apps/main_ipc_security_broker.cpp
+g++ -c -MMD -MP -o build/host-debug/src/apps/main_telemetry_genai_client.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror src/apps/main_telemetry_genai_client.cpp
+g++ -c -MMD -MP -o build/host-debug/tests/test_paper_models.o -Isrc/common -Isrc/edge -std=c++17 -D_GNU_SOURCE -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fmessage-length=0 -g -O1 -Werror tests/test_paper_models.cpp
+g++ -o build/host-debug/edge_node build/host-debug/src/common/sb_crypto.o build/host-debug/src/common/sb_os.o build/host-debug/src/common/sb_proto.o build/host-debug/src/common/sb_timing.o build/host-debug/src/edge/actuator_ctrl.o build/host-debug/src/edge/building_database.o build/host-debug/src/edge/building_model.o build/host-debug/src/edge/edge_node.o build/host-debug/src/edge/electrical_load_estimator.o build/host-debug/src/edge/external_feeds.o build/host-debug/src/edge/fault_injection.o build/host-debug/src/edge/optimization_controller.o build/host-debug/src/edge/sensor_node.o build/host-debug/src/edge/thermal_comfort_estimator.o build/host-debug/src/apps/main_edge_node.o -lpthread -lm 
+g++ -o build/host-debug/ipc_security_broker build/host-debug/src/common/sb_crypto.o build/host-debug/src/common/sb_os.o build/host-debug/src/common/sb_proto.o build/host-debug/src/common/sb_timing.o build/host-debug/src/broker/ipc_security_broker.o build/host-debug/src/apps/main_ipc_security_broker.o -lpthread -lm 
+g++ -o build/host-debug/SmartBuildingQNX build/host-debug/src/common/sb_crypto.o build/host-debug/src/common/sb_os.o build/host-debug/src/common/sb_proto.o build/host-debug/src/common/sb_timing.o build/host-debug/src/edge/actuator_ctrl.o build/host-debug/src/edge/building_database.o build/host-debug/src/edge/building_model.o build/host-debug/src/edge/edge_node.o build/host-debug/src/edge/electrical_load_estimator.o build/host-debug/src/edge/external_feeds.o build/host-debug/src/edge/fault_injection.o build/host-debug/src/edge/optimization_controller.o build/host-debug/src/edge/sensor_node.o build/host-debug/src/edge/thermal_comfort_estimator.o build/host-debug/src/broker/ipc_security_broker.o build/host-debug/src/telemetry/telemetry_genai_client.o build/host-debug/src/apps/SmartBuildingQNX.o -lpthread -lm 
+g++ -o build/host-debug/telemetry_genai_client build/host-debug/src/common/sb_crypto.o build/host-debug/src/common/sb_os.o build/host-debug/src/common/sb_proto.o build/host-debug/src/common/sb_timing.o build/host-debug/src/telemetry/telemetry_genai_client.o build/host-debug/src/apps/main_telemetry_genai_client.o -lpthread -lm 
+g++ -o build/host-debug/test_paper_models build/host-debug/src/common/sb_crypto.o build/host-debug/src/common/sb_os.o build/host-debug/src/common/sb_proto.o build/host-debug/src/common/sb_timing.o build/host-debug/src/edge/building_model.o build/host-debug/src/edge/external_feeds.o build/host-debug/tests/test_paper_models.o -lpthread -lm 
+build/host-debug/test_paper_models
+PASS Watari Sec.III: ten controlled zones
+PASS Carli Sec.5.1: three FCUs
+PASS Carli Sec.5.1: 36m2 laboratory
+PASS Carli Sec.5.2: 2min sample, 120-step horizon
+PASS Watari 24h, 15min, 96 steps
+PASS Carli published model parameters
+PASS Watari battery and PV capacities
+PASS HMAC SHA-256 selftest
+PASS Carli local MPC executes a control tick
+PASS Carli phi is fraction in [0,1], not percent
+PASS Carli psi absolute humidity finite
+PASS Carli u(k) respects Watari zone-0 budget
+PASS Carli scalar u(k) drives all three FCU actuators
+PASS Carli thermal model Eq.(1) exact exponential step
+PASS Carli energy index E(k) Eq.(2)
+PASS Carli linearized PMV' Eq.(13)
+PASS Carli representative lab mapped only to Watari zone 0
+PASS Watari electrical power balance Eq.(1)
+PASS Zero Watari HVAC budget implies zero Carli fan speed
+PASS Urgent safety cooling override remains active through local tick
+PASS All Carli 2-minute control ticks recorded
+[PAPER_TESTS] passed=21/21
