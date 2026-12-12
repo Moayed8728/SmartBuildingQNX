@@ -51,6 +51,37 @@ int main() {
     CHECK(near(after.p_grid_kw+after.p_pv_kw+after.p_bat_kw,hvac+after.p_load_kw,1.e-5),
           "Watari electrical power balance Eq.(1)");
 
+    // M1: Environmental feeds and context validation
+CHECK(near(pv_generation_kw(0.0), 0.0),
+      "No PV at midnight");
+
+CHECK(pv_generation_kw(12.0) > 0.0,
+      "Positive PV at noon");
+
+for (int h = 0; h < 24; ++h) {
+    const double irradiance = weather_api_irradiance(h);
+
+    CHECK(irradiance >= 0.0 && irradiance <= 1.0,
+          "Irradiance range");
+
+    CHECK(std::isfinite(weather_api_outdoor_temp(h)),
+          "Finite outdoor temperature");
+
+    CHECK(jepx_price(h) > 0.0,
+          "Positive simulated electricity price");
+
+    for (int z = 0; z < CS_ZONES; ++z) {
+        const int occupied = occupancy_profile(z, h);
+        const double humidity = indoor_rh_pct(z, h);
+
+        CHECK(occupied == 0 || occupied == 1,
+              "Binary occupancy");
+
+        CHECK(humidity >= 0.0 && humidity <= 100.0,
+              "Relative humidity range");
+    }
+}
+    
     for (auto &v : budget) v=0.f;
     building_set_hvac(budget,t0+133333);
     building_carli_local_tick(t0+266666);
