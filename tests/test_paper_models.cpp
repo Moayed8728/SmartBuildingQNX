@@ -61,6 +61,40 @@ int main() {
     building_read(t0+399999,&after);
     CHECK(near(after.carli_u,1.0),"Urgent safety cooling override remains active through local tick");
     CHECK(after.carli_control_ticks==3,"All Carli 2-minute control ticks recorded");
+// M2: Battery safety and contactor recovery tests
+const int64_t fault_t = t0 + 500000;
+
+building_set_bat_cmd(30.0, fault_t);
+building_inject_overcurrent(fault_t, 100);
+
+CHECK(building_fault_active(fault_t),
+      "Battery fault is active after injection");
+
+CHECK(building_abs_current_a(fault_t) > AS_BAT_IMAX_A,
+      "Injected current exceeds battery safety threshold");
+
+building_open_contactor(fault_t);
+
+CHECK(building_contactor_open(),
+      "Emergency contactor opens");
+
+CHECK(near(building_abs_current_a(fault_t), 0.0),
+      "Open contactor isolates battery current during fault");
+
+building_set_bat_cmd(0.0, fault_t);
+
+const int64_t recovery_t = fault_t + 101000;
+
+CHECK(!building_fault_active(recovery_t),
+      "Fault expires before recovery");
+
+building_close_contactor(recovery_t);
+
+CHECK(!building_contactor_open(),
+      "Contactor can close after fault clears");
+
+CHECK(near(building_abs_current_a(recovery_t), 0.0),
+      "Battery remains at zero current after safe recovery");		
     std::printf("[PAPER_TESTS] passed=%d/%d\n",checks,checks);
     return 0;
 }
